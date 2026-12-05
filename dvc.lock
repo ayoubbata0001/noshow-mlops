@@ -1,0 +1,29 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/raw/KaggleV2-May-2016.csv
+      hash: md5
+      md5: cc55525de6e2b615aeba50095e8aaa95
+      size: 10739535
+    - path: src/prepare.py
+      hash: md5
+      md5: 31ad5d21df8f3616ff7b6450388e2061
+      size: 1044
+    outs:
+    - path: data/processed/appointments.parquet
+      hash: md5
+      md5: e99b064075ade1e56b34f9c24f774bea
+      size: 2783959
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/appointments.parquet
+      hash: md5
+      md5: e99b064075ade1e56b34f9c24f774bea
+      size: 2783959
+    - path: src/train.py
+      hash: md5
+      md5: 403011c01e21cd232d41d3900d43af6b
+      size: 4221

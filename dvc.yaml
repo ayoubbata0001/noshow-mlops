@@ -1,0 +1,13 @@
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+      - src/prepare.py
+      - data/raw/KaggleV2-May-2016.csv
+    outs:
+      - data/processed/appointments.parquet
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/processed/appointments.parquet
