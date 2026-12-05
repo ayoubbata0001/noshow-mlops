@@ -7,6 +7,7 @@ exp = client.get_experiment_by_name("noshow-radiologie")
 
 best = client.search_runs(
     [exp.experiment_id],
+    filter_string="params.model != 'flaml'",
     order_by=["metrics.val_pr_auc DESC"],
     max_results=1,
 )[0]

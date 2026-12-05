@@ -73,7 +73,7 @@ def main():
     mlflow.set_tracking_uri("sqlite:///mlflow.db")
     mlflow.set_experiment("noshow-radiologie")
 
-    tr, va, te = temporal_split(load_data())
+    tr, va, te = temporal_split(pd.read_parquet("data/processed/appointments.parquet"))
     X = lambda d: d[NUM + CAT]
     ytr, yva, yte = tr["y"].values, va["y"].values, te["y"].values
 
