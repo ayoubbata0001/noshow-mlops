@@ -5,3 +5,5 @@ __pycache__/
 mlruns/
 mlartifacts/
 .env
+mlflow.db
+mlflow.db
