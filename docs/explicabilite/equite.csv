@@ -1,0 +1,11 @@
+groupe,valeur,n,taux_no_show,taux_signalés,recall,précision
+Gender,F,10946,0.183,0.677,0.944,0.255
+Gender,M,5632,0.187,0.672,0.946,0.263
+tranche_age,0-17,4193,0.202,0.68,0.947,0.281
+tranche_age,18-39,4584,0.222,0.655,0.956,0.324
+tranche_age,40-64,5541,0.158,0.676,0.932,0.218
+tranche_age,65+,2260,0.138,0.708,0.936,0.183
+délai_réservation,0-2 j,7295,0.079,0.266,0.709,0.21
+délai_réservation,3-7 j,3456,0.225,0.998,1.0,0.225
+délai_réservation,8-30 j,4204,0.284,1.0,1.0,0.284
+délai_réservation,>30 j,1623,0.314,0.99,0.994,0.315
