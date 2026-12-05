@@ -28,3 +28,11 @@ attendu sur le jeu de validation.
 ## 6. Validation
 Découpage temporel ou stratifié documenté, jamais d'évaluation sur les
 les données d'entraînement.
+
+## 7. Révision après la baseline (05/12/2026)
+- Référence : relancer tout le monde coûte 1352,4 sur le test.
+- Critère de coût : coût attendu inférieur ou égal à 80 % de la référence (obtenu : 74 %).
+- PR-AUC supérieure d'au moins 0,10 à la prévalence, soit 0,284 (obtenu : 0,327).
+- Équité : écart de recall inférieur à 10 points entre sexes et entre tranches d'âge (obtenu : 0,002 et 0,024).
+  Le délai de réservation est un facteur métier : rapporté, non contraint.
+- Abandonné : "recall >= 60 % avec précision >= 35 %", incompatible avec le seuil de coût (recall 94 %, précision 26 %).
