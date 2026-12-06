@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-06T17:42:01",
+  "modele": "noshow-model v1 (champion)",
+  "simulation_drift": true,
+  "n_reference": 77361,
+  "n_courant": 16578,
+  "seuils": {
+    "surveillance": 0.1,
+    "alerte": 0.2
+  },
+  "psi": {
+    "Age": 1.7471,
+    "lead_days": 0.4621,
+    "Gender": 0.0007,
+    "Neighbourhood": 0.0337,
+    "SMS_received": 0.1585,
+    "score_modele": 0.0716
+  },
+  "statuts": {
+    "Age": "ALERTE",
+    "lead_days": "ALERTE",
+    "Gender": "ok",
+    "Neighbourhood": "ok",
+    "SMS_received": "surveillance",
+    "score_modele": "ok"
+  },
+  "psi_max": 1.7471,
+  "alerte": true,
+  "action": "Réentraîner puis valider le candidat (voir docs/runbook.md)"
+}
