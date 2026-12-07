@@ -28,17 +28,17 @@ Le champion réduit le coût de 26 % par rapport à la référence (critères : 
 flowchart LR
   K["CSV Kaggle"] -->|"dvc add"| R["data/raw"]
   R -->|"dvc repro : prepare"| P["data/processed (parquet)"]
-  P -->|"train.py : 17 runs"| M[("MLflow : runs + registry")]
+  P -->|"train.py : 17 runs"| M["MLflow : runs + registry"]
   P --> A["automl.py (FLAML)"]
   A --> M
-  M -->|"register.py : alias champion"| G["noshow-model@champion"]
+  M -->|"register.py : alias champion"| G["noshow-model champion"]
+  RB["rollback.py"] -.-> G
   G -->|"export_model.py"| C["models/champion"]
   C --> D["Docker : API FastAPI"]
   D -->|"POST /predict"| U["Interface Streamlit"]
   P --> MON["monitor.py : PSI"]
   C --> MON
   MON -->|"report.json"| N["Alerte (Node-RED)"]
-  G -.->|"rollback.py"| G
 ```
 
 ## Reproduire (pas à pas)
