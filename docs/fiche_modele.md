@@ -35,9 +35,13 @@ Refuser ou déprioriser un patient, sanctionner un absent, évaluer un patient i
 - Modèle sérialisé en cloudpickle : à ne charger que depuis ce registre de confiance.
 
 ## Données personnelles (loi 09-08)
-Variables : identifiants patients, âge, sexe, quartier, indicateurs de santé (hypertension, diabète).
-Avant tout usage réel : finalité définie, minimisation (retirer PatientId et quartier si inutiles),
+Variables utilisées : âge, sexe, quartier, délais, indicateurs de santé (hypertension, diabète...).
+Les identifiants (PatientId, AppointmentID) sont exclus du modèle.
+Avant tout usage réel : finalité définie, minimisation (retirer le quartier si inutile),
 base légale ou consentement, durée de conservation, formalités auprès de la CNDP. À valider avec le DPO.
+- **Pas de décision automatisée** : le modèle propose, le secrétariat décide (revue humaine).
+- **Équité** : performances mesurées par sexe, tranche d'âge et délai de prise de rendez-vous (voir `docs/explicabilite/equite.csv`).
+- **Sécurité** : clé d'API, conteneur non-root, aucune donnée patient stockée par l'API.
 
 ## Maintenance
 Réentraînement si dérive détectée (voir surveillance), retour arrière par changement d'alias dans le registre.
