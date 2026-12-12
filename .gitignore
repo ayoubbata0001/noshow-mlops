@@ -7,3 +7,4 @@ mlartifacts/
 .env
 mlflow.db
 mlflow.db
+monitoring/alerts.log
