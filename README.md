@@ -110,6 +110,7 @@ python src/monitor.py [--simulate-drift]             # surveillance de la dériv
 ## EDA avec Orange
 Exploration visuelle des données brutes avec Orange 3 : workflow [`docs/eda_orange.ows`](docs/eda_orange.ows) (File → Select Columns → Distributions, Box Plot). Les identifiants (PatientId, AppointmentID) et AppointmentDay sont exclus des variables explicatives ; `No-show` est la cible.
 
+![Workflow Orange](docs/captures/eda_orange_workflow.png)
 ![Distribution de l'âge selon No-show](docs/captures/eda_orange_age.png)
 ![Box plot de l'âge selon No-show](docs/captures/eda_orange_boxplot.png)
 
