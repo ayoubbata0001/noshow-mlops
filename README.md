@@ -25,7 +25,7 @@ Le champion réduit le coût de 26 % par rapport à la référence (critères : 
 
 ## Architecture
 ```mermaid
-flowchart LR
+flowchart TD
   K["CSV Kaggle"] -->|"dvc add"| R["data/raw"]
   R -->|"dvc repro : prepare"| P["data/processed (parquet)"]
   P -->|"train.py : 17 runs"| M["MLflow : runs + registry"]
@@ -84,6 +84,28 @@ python src/monitor.py [--simulate-drift]             # surveillance de la dériv
 - `GET /health` ; `POST /predict` (en-tête `X-API-Key`, clé lue dans la variable `API_KEY`).
 - Latence mesurée (300 requêtes) : p50 5.3 ms, p95 6.3 ms, p99 6.8 ms (`docs/latence.md`).
 - 9 tests automatisés : `python -m pytest -q`.
+
+## Captures
+
+**Traçabilité : 18 runs MLflow comparés (PR-AUC, rappel, coût) et registre avec alias `champion`**
+
+![Runs MLflow](docs/captures/mlflow_runs.png)
+![Registre MLflow](docs/captures/mlflow_registry.png)
+
+**API : documentation interactive (validation, authentification par `X-API-Key`)**
+
+![Swagger de l'API](docs/captures/api_swagger.png)
+
+**Interface : usage normal, mode hors ligne avec file d'attente, renvoi**
+
+![Interface normale](docs/captures/ui_normal.png)
+![Mode hors ligne](docs/captures/ui_hors_ligne.png)
+![Renvoi des demandes](docs/captures/ui_renvoi.png)
+
+**Surveillance Node-RED : cas normal et alerte de dérive**
+
+![Node-RED OK](docs/captures/nodered_ok.png)
+![Node-RED alerte](docs/captures/nodered_alerte.png)
 
 ## Responsabilité et données
 Aucune donnée personnelle réelle versionnée (jeu public). Le modèle propose, une personne décide. Voir la section loi 09-08 dans `docs/fiche_modele.md`.
