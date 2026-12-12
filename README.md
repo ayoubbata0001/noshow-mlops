@@ -107,5 +107,13 @@ python src/monitor.py [--simulate-drift]             # surveillance de la dériv
 ![Node-RED OK](docs/captures/nodered_ok.png)
 ![Node-RED alerte](docs/captures/nodered_alerte.png)
 
+## EDA avec Orange
+Exploration visuelle des données brutes avec Orange 3 : workflow [`docs/eda_orange.ows`](docs/eda_orange.ows) (File → Select Columns → Distributions, Box Plot). Les identifiants (PatientId, AppointmentID) et AppointmentDay sont exclus des variables explicatives ; `No-show` est la cible.
+
+![Distribution de l'âge selon No-show](docs/captures/eda_orange_age.png)
+![Box plot de l'âge selon No-show](docs/captures/eda_orange_boxplot.png)
+
+Constat : l'âge moyen est de 34,3 ans pour les absents contre 37,8 ans pour les présents (test t de Student = 20,8, p < 0,001, N = 110 527). L'écart est significatif mais modeste : l'âge seul n'explique pas l'absence, ce qui justifie l'usage d'autres variables (délai d'attente, SMS, historique).
+
 ## Responsabilité et données
 Aucune donnée personnelle réelle versionnée (jeu public). Le modèle propose, une personne décide. Voir la section loi 09-08 dans `docs/fiche_modele.md`.
