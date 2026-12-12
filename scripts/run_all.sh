@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 test -f data/raw/KaggleV2-May-2016.csv || {
   echo "Télécharger KaggleV2-May-2016.csv dans data/raw/ (voir README)"; exit 1; }
 
-dvc repro
+dvc repro --force
 python src/automl.py
 python src/register.py
 python src/explain.py

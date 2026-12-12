@@ -55,7 +55,7 @@ Télécharger `KaggleV2-May-2016.csv` (Kaggle : « Medical Appointment No Shows 
 dvc status          # vérifie que le fichier correspond au hash versionné
 bash scripts/run_all.sh
 ```
-`run_all.sh` enchaîne : `dvc repro` (prepare, train, 17 runs MLflow) → AutoML → registre + alias `champion` → explicabilité → export du modèle → tests → build Docker.
+`run_all.sh` enchaîne : `dvc repro --force` (prepare, train, 17 runs MLflow) → AutoML → registre + alias `champion` → explicabilité → export du modèle → tests → build Docker.
 
 Ensuite :
 ```bash
