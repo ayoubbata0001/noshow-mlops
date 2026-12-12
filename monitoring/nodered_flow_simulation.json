@@ -1,0 +1,11 @@
+[{"id":"flow2","type":"tab","label":"Simulation derive"},
+{"id":"s1","type":"inject","z":"flow2","name":"Simuler une dérive","props":[{"p":"payload"}],"repeat":"","once":false,"payload":"","payloadType":"date","x":160,"y":100,"wires":[["s2"]]},
+{"id":"s2","type":"exec","z":"flow2","command":"cd /Users/user/noshow-mlops && .venv/bin/python src/monitor.py --simulate-drift","addpay":"","append":"","useSpawn":"false","timer":"60","winHide":false,"oldrc":false,"name":"monitor.py --simulate-drift","x":400,"y":100,"wires":[["s9"],[],["s3"]]},
+{"id":"s9","type":"debug","z":"flow2","name":"sortie","active":true,"tosidebar":true,"complete":"payload","targetType":"msg","x":650,"y":40,"wires":[]},
+{"id":"s3","type":"file in","z":"flow2","name":"lire report.json","filename":"/Users/user/noshow-mlops/monitoring/report.json","filenameType":"str","format":"utf8","chunk":false,"sendError":false,"encoding":"none","x":440,"y":180,"wires":[["s4"]]},
+{"id":"s4","type":"json","z":"flow2","name":"","property":"payload","action":"","pretty":false,"x":630,"y":180,"wires":[["s5"]]},
+{"id":"s5","type":"switch","z":"flow2","name":"alerte ?","property":"payload.alerte","propertyType":"msg","rules":[{"t":"true"},{"t":"false"}],"checkall":"true","repair":false,"outputs":2,"x":790,"y":180,"wires":[["s6"],["s8"]]},
+{"id":"s6","type":"function","z":"flow2","name":"message alerte","func":"var r = msg.payload;\nmsg.payload = '[' + r.date + '] ALERTE drift sur ' + r.modele + ' (PSI max=' + r.psi_max + '). Action: ' + r.action + '\\n';\nreturn msg;","outputs":1,"x":980,"y":140,"wires":[["s7","s10"]]},
+{"id":"s7","type":"file","z":"flow2","name":"alerts.log","filename":"/Users/user/noshow-mlops/monitoring/alerts.log","filenameType":"str","appendNewline":false,"createDir":true,"overwriteFile":"false","encoding":"none","x":1180,"y":100,"wires":[[]]},
+{"id":"s10","type":"debug","z":"flow2","name":"ALERTE","active":true,"tosidebar":true,"complete":"payload","targetType":"msg","x":1170,"y":160,"wires":[]},
+{"id":"s8","type":"debug","z":"flow2","name":"OK","active":true,"tosidebar":true,"complete":"payload.action","targetType":"msg","x":970,"y":240,"wires":[]}]
