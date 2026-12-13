@@ -9,6 +9,8 @@ API_URL = os.getenv("API_URL", "http://127.0.0.1:8001")
 API_KEY = os.getenv("API_KEY", "dev-key")
 
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+DELAI_RARE = 68   # 99e centile des délais dans les données d'entraînement
+DELAI_MAX = 179   # délai maximal observé dans les données d'entraînement
 QUARTIERS = [  # 18 quartiers les plus fréquents du jeu de données
     "JARDIM CAMBURI", "MARIA ORTIZ", "RESISTÊNCIA", "JARDIM DA PENHA", "ITARARÉ",
     "CENTRO", "TABUAZEIRO", "SANTA MARTHA", "JESUS DE NAZARETH", "BONFIM",
@@ -218,6 +220,12 @@ with tab_est:
             m1, m2 = st.columns(2)
             m1.metric("Délai d'attente", f"{delai} jours")
             m2.metric("Jour du rendez-vous", JOURS[st.session_state.d_rdv.weekday()])
+            if delai > DELAI_MAX:
+                st.warning(f"Délai hors de la plage observée (max {DELAI_MAX} jours dans les "
+                           "données) : l'estimation est peu fiable.", icon="⚠️")
+            elif delai > DELAI_RARE:
+                st.info(f"Délai rare (moins de 1 % des rendez-vous dépassent {DELAI_RARE} jours) : "
+                        "estimation à prendre avec prudence.", icon="ℹ️")
 
         st.selectbox("Quartier", QUARTIERS + [AUTRE], key="quartier_sel")
         if st.session_state.quartier_sel == AUTRE:
@@ -265,6 +273,8 @@ with tab_est:
                             res = r.json()
                             noter(payload, res)
                             afficher(res)
+                            if delai > DELAI_MAX:
+                                st.warning("Estimation peu fiable : le délai dépasse tout ce que le modèle a vu à l'entraînement. Ne pas s'y fier seule.", icon="⚠️")
                         elif r.status_code == 401:
                             st.error("Accès refusé : la clé d'accès est incorrecte. "
                                      "Contactez l'équipe technique.")
